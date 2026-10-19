@@ -83,7 +83,7 @@ This means:
 │  • pluginHostService dispatches by method enum                │
 │  • per-namespace services (notes, recording, transcription…)  │
 │  • permission gate before every privileged call               │
-│  • SQLite, Whisper, llama.cpp, file system, OS APIs           │
+│  • SQLite, speech recognition, llama.cpp, files, OS APIs      │
 └───────────────────────────────────────────────────────────────┘
 ```
 
@@ -547,7 +547,7 @@ await alt.recording.stop();
 Pause/resume are **not** exposed because Alt itself doesn't support them.
 React to lifecycle changes via the `recordingStatusChanged` event.
 
-### 6.7 `alt.transcription` — run Whisper on demand
+### 6.7 `alt.transcription` — run speech recognition on demand
 
 Permission: `transcription:run`. Streaming via callbacks. The return value is
 a handle with `cancel()` you can call to abort.
@@ -601,8 +601,8 @@ Error codes (`PluginTranscriptionStreamErrorCode`):
 - `FILE_UNAVAILABLE` — only from `transcribeNote`. Fires when the target
   note has no `recording` component or the file_inode can't be resolved.
   A deleted file passed to `transcribeFile` does NOT fire this code —
-  it surfaces as `PIPELINE_ERROR` (the Whisper pipeline can't open it).
-- `PIPELINE_ERROR` — Whisper/diarization pipeline crashed, OR the file
+  it surfaces as `PIPELINE_ERROR` (the speech recognition pipeline can't open it).
+- `PIPELINE_ERROR` — speech recognition/diarization pipeline crashed, OR the file
   couldn't be opened (see `FILE_UNAVAILABLE` note above).
 
 Also note the defaults the host applies when you omit optional fields:
